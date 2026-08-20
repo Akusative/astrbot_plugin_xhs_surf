@@ -1,0 +1,135 @@
+{
+  "enable": {
+    "description": "启用小红书冲浪分享",
+    "type": "bool",
+    "default": false,
+    "hint": "全局总开关。关闭后不会执行定时扫描；查询命令仍可查看状态。"
+  },
+  "reader_model_id": {
+    "description": "小红书阅读模型",
+    "type": "string",
+    "default": "",
+    "_special": "select_provider",
+    "hint": "选择便宜且支持图片的模型，例如 Flash 类模型。它负责读正文、评论和图片，不携带主会话人设。"
+  },
+  "xhs_channels": {
+    "description": "小红书频道（可多选）",
+    "type": "list",
+    "options": [
+      "推荐",
+      "穿搭",
+      "美食",
+      "彩妆",
+      "影视",
+      "职场",
+      "情感",
+      "家居",
+      "游戏",
+      "旅行",
+      "健身",
+      "视频"
+    ],
+    "default": ["推荐"],
+    "hint": "每次扫描随机选择一个已勾选频道。免登录模式不承诺关键词搜索。"
+  },
+  "candidates_per_scan": {
+    "description": "每次最多详细分析几条",
+    "type": "int",
+    "default": 3,
+    "hint": "每条都会调用小模型；建议 2 到 4，最大按 8 处理。"
+  },
+  "max_images_per_note": {
+    "description": "每篇最多分析几张图片",
+    "type": "int",
+    "default": 3,
+    "hint": "图片只交给小模型分析，不会发送给用户。填 0 表示只读文字。"
+  },
+  "fetch_timeout_seconds": {
+    "description": "页面与图片抓取超时（秒）",
+    "type": "int",
+    "default": 20,
+    "hint": "单次请求的超时，内部限制在 5 到 120 秒。"
+  },
+  "proxy": {
+    "description": "本插件抓取代理（可留空）",
+    "type": "string",
+    "default": "",
+    "hint": "只传给本插件自己的 curl 请求，不会修改、停止或绕过系统 VPN。"
+  },
+  "seen_retention_days": {
+    "description": "已看候选去重天数",
+    "type": "int",
+    "default": 90,
+    "hint": "在这段时间内不重复分析同一笔记；填 0 表示不按时间过期，只受最大条数限制。"
+  },
+  "seen_max_items": {
+    "description": "去重记录最多保存条数",
+    "type": "int",
+    "default": 500,
+    "hint": "所有目标分别保存，内部限制在 20 到 5000 条。"
+  },
+  "targets": {
+    "description": "冲浪分享目标",
+    "type": "list",
+    "hint": "每个目标独立计算扫描、分享、安静期和历史保留。也可以在目标私聊使用 /小红书冲浪开 自动建立配置。",
+    "items": {
+      "type": "object",
+      "items": {
+        "enabled": {
+          "description": "启用当前目标",
+          "type": "bool",
+          "default": true
+        },
+        "umo": {
+          "description": "目标会话 UMO",
+          "type": "string",
+          "default": "",
+          "hint": "在目标私聊执行 /sid，复制第一行完整 UMO。"
+        },
+        "daily_scan_count": {
+          "description": "每天扫描次数",
+          "type": "int",
+          "default": 4,
+          "hint": "扫描时刻会均匀随机分布在允许分享时段内；填 0 表示不安排扫描。"
+        },
+        "daily_share_limit": {
+          "description": "每天最多分享条数",
+          "type": "int",
+          "default": 2,
+          "hint": "只有真正发送成功才计数；填 0 表示当天不主动分享。"
+        },
+        "share_window_start": {
+          "description": "允许分享开始时间",
+          "type": "string",
+          "default": "09:00",
+          "hint": "使用 HH:MM。开始晚于结束表示跨午夜；开始等于结束表示全天。"
+        },
+        "share_window_end": {
+          "description": "允许分享结束时间",
+          "type": "string",
+          "default": "23:00",
+          "hint": "扫描结束后会再次检查时段，超出后不发送。"
+        },
+        "min_quiet_after_user_minutes": {
+          "description": "用户发言后安静多少分钟",
+          "type": "int",
+          "default": 30,
+          "hint": "用户正在聊天时不插入冲浪分享。填 0 关闭这项等待。"
+        },
+        "history_keep_shares": {
+          "description": "主历史保留最近几次分享",
+          "type": "int",
+          "default": 3,
+          "hint": "大于 0 时只遗忘本插件更早的完整分享消息对；填 0 表示全部保留。"
+        },
+        "interest_prompt": {
+          "description": "用户兴趣补充",
+          "type": "text",
+          "default": "",
+          "hint": "帮助主模型判断什么值得分享，不能覆盖系统人设和安全规则。"
+        }
+      }
+    },
+    "default": []
+  }
+}

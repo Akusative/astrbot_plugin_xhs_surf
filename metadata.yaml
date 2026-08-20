@@ -1,0 +1,9 @@
+name: astrbot_plugin_xhs_surf
+display_name: 小红书冲浪分享
+desc: 免登录浏览小红书公开推荐与频道内容，由自选小模型分析、主会话模型挑选并按人设主动分享文字和原链接。
+version: v0.1.0
+author: 沈菀
+repo: https://github.com/Akusative/astrbot_plugin_xhs_surf
+astrbot_version: ">=4.24.2"
+support_platforms:
+  - aiocqhttp
