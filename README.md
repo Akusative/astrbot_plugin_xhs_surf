@@ -28,7 +28,28 @@
 ## 安装
 
 1. 将目录放入 AstrBot 插件目录。
-2. 安装依赖：`pip install -r requirements.txt`。
+2. 安装图片处理依赖 Pillow。推荐直接使用 AstrBot WebUI；不会命令行也可以完成：
+
+   **方法 A：在 AstrBot WebUI 安装（推荐）**
+
+   1. 打开 AstrBot WebUI，进入 **平台日志**。
+   2. 点击右上角的 **安装 Pip 库**。
+   3. 在“库名”中填写：`Pillow>=10.0.0`。
+   4. “强制 PyPI 软件仓库链接”通常留空；只有你已经配置了自己的 PyPI 镜像时才填写。
+   5. 点击 **安装**，等待平台日志显示安装完成。
+
+   > 注意：这里填写的是 `Pillow>=10.0.0`，**不要填写 `requirements.txt`**。这个窗口安装的是单个 Python 库，不是执行 requirements 文件。
+
+   **方法 B：使用终端安装**
+
+   在插件目录中执行：
+
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
+
+   如果 AstrBot 运行在云服务器、虚拟环境或 Docker 容器中，依赖必须安装到 **AstrBot 实际使用的同一个 Python 环境/容器**；不要只安装到自己的电脑或另一个 Python 里。
+
 3. 重载插件。
 4. 在 WebUI 选择“小红书阅读模型”，建议选择便宜且支持视觉输入的 Flash 类模型。
 5. 打开全局开关，在目标私聊执行 `/小红书冲浪开`，或在 WebUI 添加目标 UMO。
